@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results</title>
+</head>
+
+<body>
+    <h1>Results for admin stuff</h1>
+    <p>Question: {{ question.question }}</p>
+    {% for choice in question.choices.all %}
+    <div>
+        <strong>
+            <p>{{ choice.choice_text }} - {{ choice.scores }} scores</p>
+        </strong>
+    </div>
+    {% endfor %}
+
+    <a href="{% url 'details_control' question.id %}"><button type="button">Back to Details</button></a>
+    <a href="{% url 'control' %}"><button>Back to admin page</button></a>
+
+
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(to bottom, black, white);
+      background-repeat: no-repeat;
+        min-height: 100vh;
+        font-family: Arial, Helvetica, sans-serif;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        color: white;
+    }
+
+    p {
+        color: white;
+        margin: 15px;
+    }
+
+    div {
+        padding: 15px;
+        margin: 10px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+    }
+
+    button {
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: 1px solid black;
+        margin: 10px;
+    }
+    </style>
+</body>
+
+</html>

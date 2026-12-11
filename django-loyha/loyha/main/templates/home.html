@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home page</title>
+</head>
+
+<body>
+  <header>
+    <div class="main">
+      <a href="{% url 'create_question' %}"><button class="button1">Add a new question</button></a>
+      <a href="{% url 'login-admin' %}"><button class="button1" type="submit">Admin panel</button></a>
+    </div>
+  </header>
+
+  <div class="mainn">
+
+
+    <div class="grid-container">
+    
+      {% for question in questions %}
+      <a class="grid-item" href="{% url 'details' question.id %}">
+        <h3>{{ question.question }}</h3>
+      </a>
+      {% endfor %}
+    </div>
+
+
+  </div>
+
+
+
+
+  <style>
+  *{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+  }
+body {
+    background: linear-gradient(to bottom, black, hwb(230 0% 8%));
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+    
+    header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background-color: hwb(228 39% 0%);
+}
+
+.main {
+    display: flex;
+    gap: 50px;
+    padding: 10px;
+}
+
+.mainn {
+    padding: 10px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 15px;
+    padding: 10px;
+}
+
+.grid-item {
+    background-color: hwb(188 0% 0%);
+    border: 1px solid black;
+    padding: 30px;
+    font-size: 20px;
+    text-align: center;
+    text-decoration: none;
+    color: black;
+  font-family: Arial, Helvetica, sans-serif;
+  border-radius:20px;
+}
+
+
+    .button1 {
+      
+      padding:5px;
+      border-radius: 10px;
+       border:1px solid black;
+      
+    }
+
+    
+  </style>
+
+
+</body>
+
+</html>

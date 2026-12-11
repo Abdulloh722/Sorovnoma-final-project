@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Details page !</title>
+</head>
+
+<body>
+    <h1>Savol: {{ question.question }}</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {% if bug %}
+        <p>{{ bug }}</p>
+        {% endif %}
+
+        <div>
+            {% for choice in question.choices.all %}
+            <input id="{{ choice.id }}" type="radio" name="choice" value="{{choice.id }}">
+            <label for="{{ choice.id }}">{{ choice.choice_text }}</label>
+            {% endfor %}
+        </div>
+
+        <button type="submit">Select option</button>
+    </form>
+    <br>
+
+
+  <div class="main-buttons">
+    
+
+  
+    <a href="{% url 'results' question.id %}"><button type="button">View Results</button></a>
+    
+    <a href="{% url 'home' %}"><button type="button">Home page</button></a>
+  </div>
+
+
+  <style>
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(to bottom, #000000, #ffffff);
+        min-height: 100vh;
+        font-family: Arial, Helvetica, sans-serif;
+        padding: 20px;
+    }
+
+    h1 {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        text-align: center;
+        color: white;
+        margin-bottom: 30px;
+    }
+
+    form {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 25px;
+        border-radius: 15px;
+    }
+
+    .main-buttons {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      text-align: center;
+    }
+
+    label {
+        font-size: 18px;
+        color: white;
+    }
+
+    input {
+        margin: 15px 5px;
+    }
+
+    button {
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: none;
+        margin: 10px;
+    }
+
+     a {
+        color:purple;
+    }
+
+</style>
+  
+</body>
+
+</html>

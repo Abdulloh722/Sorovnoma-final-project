@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Question</title>
+</head>
+<body>
+    <h1>Create Question</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <label for="question">Question:</label>
+        <input type="text" id="question" name="question" required>
+        <br><br>
+
+
+        <label for="choice1">Choice 1: </label>
+        <input type="text" id="choice1" name="choices" required>
+        <br><br>
+
+        <label for="choice2">Choice 2: </label>
+        <input type="text" id="choice2" name="choices" required>
+        <br><br>
+
+        <label for="choice3">Choice 3: </label>
+        <input type="text" id="choice3" name="choices" required>
+        <br><br>
+
+        <label for="choice4">Choice 4: </label>
+        <input type="text" id="choice4" name="choices" required>
+        <br><br>
+
+        <button type="submit">Create question</button>
+    </form>
+
+
+  <center>
+    
+    <a href="{% url 'control' %}"><button type="button">Back admin page</button></a>
+  </center>
+
+
+
+  <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(to bottom, lab(0% 0 0), hwb(0 100% 0%));
+        min-height: 100vh;
+        font-family: Arial, Helvetica, sans-serif;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        color: white;
+        margin-bottom: 25px;
+    }
+
+    form {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 20px;
+        border-radius: 15px;
+        max-width: 500px;
+        margin: auto;
+    }
+
+    label {
+        color: white;
+        font-size: 16px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        margin-top: 5px;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        margin-top: 15px;
+        
+    }
+
+  
+
+  </style>
+</body>
+</html>
